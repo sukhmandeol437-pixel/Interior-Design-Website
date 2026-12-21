@@ -1,0 +1,1531 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DreamHome | Interior Design Studio</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --cream: #f7f4ee;
+    --beige: #e8dfd1;
+    --brown: #76634e;
+    --dark: #29251f;
+    --olive: #8a9273;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #faf9f6;
+    color: var(--dark);
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Playfair Display', serif;
+}
+
+.navbar {
+    padding: 15px 0;
+    background: rgba(255,255,255,.97);
+    box-shadow: 0 2px 15px rgba(0,0,0,.05);
+}
+
+.navbar-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--brown);
+}
+
+.navbar-brand span {
+    color: #b38d60;
+}
+
+.nav-link {
+    font-size: 12px;
+    font-weight: 500;
+    margin: 0 4px;
+    color: #4e483f !important;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #a27b50 !important;
+}
+
+.btn-dark {
+    background: #332d26;
+    border-color: #332d26;
+    border-radius: 3px;
+}
+
+.btn-dark:hover {
+    background: #77634e;
+    border-color: #77634e;
+}
+
+.btn-outline-dark {
+    border-radius: 3px;
+}
+
+.page {
+    display: none;
+    min-height: 70vh;
+}
+
+.page.active {
+    display: block;
+    animation: fadeIn .4s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* HOME HERO */
+
+.hero {
+    min-height: 590px;
+    display: flex;
+    align-items: center;
+    background:
+    linear-gradient(90deg, rgba(20,18,15,.65), rgba(20,18,15,.08)),
+    url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1800&q=85')
+    center/cover;
+    color: white;
+}
+
+.hero h1 {
+    font-size: clamp(45px,6vw,76px);
+    line-height: 1.16;
+    margin: 20px 0;
+    font-weight: 600;
+}
+
+.hero h1 i {
+    color: #e9d4b4;
+}
+
+.hero p {
+    max-width: 560px;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+.hero .btn {
+    padding: 13px 24px;
+    font-size: 13px;
+}
+
+.hero .btn-outline-dark {
+    color: white;
+    border-color: white;
+}
+
+.hero .btn-outline-dark:hover {
+    color: #222;
+    background: white;
+}
+
+.hero-tag,
+.eyebrow {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: #a58a68;
+}
+
+.hero-tag {
+    color: #f3dfc4;
+}
+
+/* SECTION STYLING */
+
+.section-space {
+    padding-top: 75px;
+    padding-bottom: 45px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.section-heading h2,
+.section-space h2 {
+    font-size: 34px;
+}
+
+.section-heading p {
+    color: #888;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* ROOM CARDS */
+
+.room-card {
+    height: 340px;
+    position: relative;
+    border-radius: 5px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.room-card img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    transition: .5s;
+}
+
+.room-card:hover img {
+    transform: scale(1.08);
+}
+
+.room-overlay {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 30px 20px 20px;
+    color: white;
+    background: linear-gradient(transparent,rgba(0,0,0,.75));
+}
+
+.room-overlay h4 {
+    font-size: 24px;
+}
+
+.room-overlay p {
+    font-size: 12px;
+    margin: 0;
+}
+
+/* DESIGN CARDS */
+
+.design-card {
+    height: 100%;
+    overflow: hidden;
+    background: white;
+    border-radius: 5px;
+    box-shadow: 0 4px 18px rgba(0,0,0,.045);
+    transition: .3s;
+}
+
+.design-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0,0,0,.1);
+}
+
+.design-card img {
+    width: 100%;
+    height: 245px;
+    object-fit: cover;
+    transition: .4s;
+}
+
+.design-card:hover img {
+    transform: scale(1.03);
+}
+
+.design-card h5 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+}
+
+.design-card p {
+    font-size: 12px;
+    color: #888;
+    margin: 8px 0 15px;
+}
+
+.design-card .eyebrow {
+    font-size: 9px;
+}
+
+.design-card .btn {
+    font-size: 11px;
+}
+
+.price {
+    color: #8c7253;
+    font-weight: 600;
+}
+
+/* PROMO */
+
+.promo-box {
+    background: #86745f;
+    color: white;
+    padding: 45px;
+    margin: 50px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.promo-box h2 {
+    font-size: 35px;
+    margin: 10px 0;
+}
+
+.promo-box p {
+    font-size: 13px;
+    margin: 0;
+}
+
+/* PAGE BANNER */
+
+.page-banner {
+    padding: 75px 15px;
+    background: #eee8de;
+    text-align: center;
+}
+
+.page-banner h1 {
+    font-size: clamp(35px,5vw,52px);
+    margin: 12px 0;
+}
+
+.page-banner p {
+    font-size: 13px;
+    color: #777;
+}
+
+/* FILTERS */
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.filter-btn {
+    padding: 9px 20px;
+    border: 1px solid #ddd5c9;
+    background: transparent;
+    font-size: 12px;
+    border-radius: 30px;
+    transition: .3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: #332d26;
+    color: white;
+    border-color: #332d26;
+}
+
+.filter-select {
+    max-width: 210px;
+    font-size: 13px;
+    border-radius: 3px;
+}
+
+/* COLOUR STUDIO */
+
+.color-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 65px);
+    gap: 14px;
+    margin-top: 25px;
+}
+
+.color-grid button {
+    width: 65px;
+    height: 65px;
+    border: 3px solid white;
+    outline: 1px solid #ddd;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.color-grid button:hover {
+    transform: scale(1.12);
+}
+
+.form-control-color {
+    width: 75px;
+    height: 45px;
+}
+
+.selected-color {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.color-preview {
+    width: 65px;
+    height: 65px;
+    border-radius: 5px;
+    background: #D8C3A5;
+}
+
+.selected-color p {
+    font-size: 12px;
+}
+
+.room-preview {
+    height: 380px;
+    background: #D8C3A5;
+    position: relative;
+    overflow: hidden;
+    border: 12px solid #f0ece5;
+    transition: background .4s;
+}
+
+.fake-window {
+    width: 120px;
+    height: 150px;
+    position: absolute;
+    top: 30px;
+    right: 35px;
+    background: linear-gradient(135deg,#d9e7e9,#a5c1c1);
+    border: 7px solid #fff;
+}
+
+.fake-sofa {
+    position: absolute;
+    bottom: 40px;
+    left: 40px;
+    width: 55%;
+    height: 100px;
+    border-radius: 15px 15px 5px 5px;
+    background: #8b7965;
+    box-shadow: 0 -30px 0 -10px #a9957e;
+}
+
+.fake-table {
+    position: absolute;
+    bottom: 20px;
+    left: 40%;
+    width: 130px;
+    height: 15px;
+    background: #594a3b;
+}
+
+.fake-plant {
+    position: absolute;
+    bottom: 35px;
+    right: 45px;
+    font-size: 65px;
+}
+
+.palette-card {
+    background: white;
+    padding: 20px;
+    box-shadow: 0 3px 15px rgba(0,0,0,.04);
+    border-radius: 5px;
+}
+
+.palette-card h6 {
+    margin-top: 15px;
+}
+
+.palette-card p {
+    font-size: 12px;
+    color: #888;
+}
+
+.palette-colors {
+    display: flex;
+    height: 60px;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.palette-colors span {
+    flex: 1;
+}
+
+/* GALLERY */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    height: 320px;
+    border-radius: 5px;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .5s;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.08);
+}
+
+.gallery-caption {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 35px 18px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: white;
+    background: linear-gradient(transparent,rgba(0,0,0,.8));
+}
+
+.gallery-caption h5 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.gallery-caption button {
+    border: 1px solid white;
+    background: transparent;
+    color: white;
+    padding: 7px 12px;
+    font-size: 11px;
+}
+
+.gallery-caption button:hover {
+    background: white;
+    color: #222;
+}
+
+/* DESIGN STUDIO */
+
+.studio-control {
+    margin: 20px 0;
+}
+
+.studio-control label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.studio-control .form-select {
+    padding: 12px;
+    border-color: #e1dacf;
+    font-size: 13px;
+}
+
+.studio-preview {
+    height: 400px;
+    border: 12px solid #eae4db;
+    background: #E9DFD0;
+    position: relative;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.preview-heading,
+.preview-footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.preview-content {
+    position: relative;
+    height: 280px;
+}
+
+.preview-sofa {
+    position: absolute;
+    width: 60%;
+    height: 110px;
+    bottom: 20px;
+    left: 12%;
+    background: #99826a;
+    border-radius: 20px 20px 5px 5px;
+    box-shadow: 0 -35px 0 -10px #b5a18b;
+}
+
+.preview-lamp {
+    position: absolute;
+    right: 20%;
+    top: 25px;
+    font-size: 60px;
+    color: #a48b60;
+}
+
+.preview-plant {
+    position: absolute;
+    bottom: 20px;
+    right: 8%;
+    font-size: 55px;
+}
+
+.preview-footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+}
+
+/* COLLECTION */
+
+.stats-card {
+    background: white;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,.05);
+    border-radius: 5px;
+}
+
+.stats-card span {
+    font-size: 28px;
+}
+
+.stats-card h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 35px;
+    margin: 12px 0 5px;
+}
+
+.stats-card p {
+    color: #888;
+    font-size: 12px;
+}
+
+.saved-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.saved-item {
+    background: white;
+    padding: 20px;
+    border: 1px solid #eee8df;
+    border-radius: 5px;
+}
+
+.saved-item h6 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+}
+
+.saved-item p {
+    color: #888;
+    font-size: 12px;
+}
+
+.saved-item button {
+    font-size: 11px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #29251f;
+    color: #eee7dc;
+    padding: 55px 0 25px;
+    margin-top: 65px;
+}
+
+.footer-brand {
+    color: #e6cba7;
+}
+
+footer h5 {
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+footer p {
+    font-size: 12px;
+    color: #c5bdb2;
+}
+
+footer a {
+    color: #c5bdb2;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+footer a:hover {
+    color: white;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:768px) {
+
+    .hero {
+        min-height: 520px;
+        background-position: center;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .page-banner {
+        padding: 55px 15px;
+    }
+
+    .section-space {
+        padding-top: 45px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .gallery-item {
+        height: 250px;
+    }
+
+    .room-preview {
+        height: 310px;
+    }
+
+    .studio-preview {
+        height: 350px;
+    }
+
+    .promo-box {
+        padding: 30px 20px;
+    }
+
+}
+
+@media(max-width:480px) {
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-item {
+        height: 300px;
+    }
+
+    .hero h1 {
+        font-size: 37px;
+    }
+
+    .color-grid {
+        grid-template-columns: repeat(4,55px);
+    }
+
+    .color-grid button {
+        height: 55px;
+        width: 55px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar navbar-expand-lg navbar-light sticky-top">
+<div class="container">
+
+<a class="navbar-brand" href="#home" onclick="showPage('home')">
+<span>✦</span> DreamHome
+</a>
+
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="mainNav">
+
+<ul class="navbar-nav ms-auto align-items-lg-center">
+
+<li class="nav-item"><a class="nav-link active" href="#home" onclick="showPage('home')">Home</a></li>
+
+<li class="nav-item"><a class="nav-link" href="#rooms" onclick="showPage('rooms')">Explore Rooms</a></li>
+
+<li class="nav-item"><a class="nav-link" href="#furniture" onclick="showPage('furniture')">Furniture</a></li>
+
+<li class="nav-item"><a class="nav-link" href="#colors" onclick="showPage('colors')">Colour Studio</a></li>
+
+<li class="nav-item"><a class="nav-link" href="#gallery" onclick="showPage('gallery')">Gallery</a></li>
+
+<li class="nav-item"><a class="nav-link" href="#studio" onclick="showPage('studio')">Design Studio</a></li>
+
+<li class="nav-item"><a class="nav-link" href="#collection" onclick="showPage('collection')">My Collection</a></li>
+
+</ul>
+
+<a href="#collection" onclick="showPage('collection')" class="btn btn-dark ms-lg-3 mt-2 mt-lg-0">My Designs ♡</a>
+
+</div>
+</div>
+</nav>
+
+
+<!-- ================= PAGE 1: HOME ================= -->
+
+<section id="home" class="page active">
+
+<div class="hero">
+<div class="container">
+<div class="row align-items-center">
+<div class="col-lg-7">
+
+<span class="hero-tag">INTERIOR DESIGN • HOME DECOR</span>
+
+<h1>Make Your Home<br>Feel Like <i>Home.</i></h1>
+
+<p>Discover beautiful interiors, explore creative ideas and design spaces that reflect your personality.</p>
+
+<div class="d-flex gap-3 flex-wrap">
+<button class="btn btn-dark btn-lg" onclick="showPage('rooms')">Explore Designs →</button>
+<button class="btn btn-outline-dark btn-lg" onclick="showPage('studio')">Start Designing</button>
+</div>
+
+</div>
+</div>
+</div>
+</div>
+
+
+<div class="container section-space">
+
+<div class="section-heading">
+<div>
+<span class="eyebrow">DISCOVER YOUR STYLE</span>
+<h2>Explore By Room</h2>
+</div>
+<button class="btn btn-outline-dark" onclick="showPage('rooms')">View All →</button>
+</div>
+
+<div class="row g-4">
+
+<div class="col-md-6 col-lg-3">
+<div class="room-card" onclick="showPage('rooms')">
+<img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=700">
+<div class="room-overlay"><h4>Living Room</h4><p>Comfort meets elegance</p></div>
+</div>
+</div>
+
+<div class="col-md-6 col-lg-3">
+<div class="room-card" onclick="showPage('rooms')">
+<img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=700">
+<div class="room-overlay"><h4>Bedroom</h4><p>Your peaceful corner</p></div>
+</div>
+</div>
+
+<div class="col-md-6 col-lg-3">
+<div class="room-card" onclick="showPage('rooms')">
+<img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=700">
+<div class="room-overlay"><h4>Kitchen</h4><p>Beautiful everyday living</p></div>
+</div>
+</div>
+
+<div class="col-md-6 col-lg-3">
+<div class="room-card" onclick="showPage('rooms')">
+<img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?w=700">
+<div class="room-overlay"><h4>Bathroom</h4><p>Relax and refresh</p></div>
+</div>
+</div>
+
+</div>
+</div>
+
+
+<div class="container section-space">
+
+<div class="section-heading">
+<div>
+<span class="eyebrow">HANDPICKED FOR YOU</span>
+<h2>Trending Interiors</h2>
+</div>
+</div>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+<div class="design-card">
+<img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800">
+<div class="p-3">
+<span class="eyebrow">MODERN LUXURY</span>
+<h5>Contemporary Living</h5>
+<button class="btn btn-outline-dark btn-sm" onclick="saveDesign('Contemporary Living')">♡ Save Design</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="design-card">
+<img src="https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?w=800">
+<div class="p-3">
+<span class="eyebrow">MINIMAL STYLE</span>
+<h5>Neutral Interiors</h5>
+<button class="btn btn-outline-dark btn-sm" onclick="saveDesign('Neutral Interiors')">♡ Save Design</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="design-card">
+<img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800">
+<div class="p-3">
+<span class="eyebrow">NATURAL STYLE</span>
+<h5>Nature Inspired Home</h5>
+<button class="btn btn-outline-dark btn-sm" onclick="saveDesign('Nature Inspired Home')">♡ Save Design</button>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+
+<div class="container">
+<div class="promo-box">
+<div>
+<span class="eyebrow">YOUR CREATIVITY STARTS HERE</span>
+<h2>Create Your Dream Space</h2>
+<p>Experiment with colours, styles and room combinations.</p>
+</div>
+<button class="btn btn-light btn-lg" onclick="showPage('studio')">Design My Room →</button>
+</div>
+</div>
+
+</section>
+
+
+
+<!-- ================= PAGE 2: EXPLORE ROOMS ================= -->
+
+<section id="rooms" class="page">
+
+<div class="page-banner">
+<span class="eyebrow">FIND YOUR INSPIRATION</span>
+<h1>Explore Beautiful Spaces</h1>
+<p>Discover interiors for every corner of your home.</p>
+</div>
+
+<div class="container section-space">
+
+<div class="filter-bar">
+<button class="filter-btn active" onclick="filterRooms('all',this)">All Rooms</button>
+<button class="filter-btn" onclick="filterRooms('living',this)">Living Room</button>
+<button class="filter-btn" onclick="filterRooms('bedroom',this)">Bedroom</button>
+<button class="filter-btn" onclick="filterRooms('kitchen',this)">Kitchen</button>
+<button class="filter-btn" onclick="filterRooms('bathroom',this)">Bathroom</button>
+</div>
+
+<div class="row g-4" id="roomContainer">
+
+<div class="col-md-6 col-lg-4 room-item" data-type="living">
+<div class="design-card">
+<img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800">
+<div class="p-3">
+<h5>Modern Living Room</h5>
+<p>Warm neutrals and comfortable furniture.</p>
+<button class="btn btn-outline-dark btn-sm" onclick="saveDesign('Modern Living Room')">♡ Save</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-6 col-lg-4 room-item" data-type="bedroom">
+<div class="design-card">
+<img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800">
+<div class="p-3">
+<h5>Luxury Bedroom</h5>
+<p>Elegant details and relaxing atmosphere.</p>
+<button class="btn btn-outline-dark btn-sm" onclick="saveDesign('Luxury Bedroom')">♡ Save</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-6 col-lg-4 room-item" data-type="kitchen">
+<div class="design-card">
+<img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800">
+<div class="p-3">
+<h5>Modern Kitchen</h5>
+<p>Functional spaces with modern finishes.</p>
+<button class="btn btn-outline-dark btn-sm" onclick="saveDesign('Modern Kitchen')">♡ Save</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-6 col-lg-4 room-item" data-type="bathroom">
+<div class="design-card">
+<img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?w=800">
+<div class="p-3">
+<h5>Luxury Bathroom</h5>
+<p>A peaceful and refreshing environment.</p>
+<button class="btn btn-outline-dark btn-sm" onclick="saveDesign('Luxury Bathroom')">♡ Save</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-6 col-lg-4 room-item" data-type="living">
+<div class="design-card">
+<img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800">
+<div class="p-3">
+<h5>Minimal Living</h5>
+<p>Simple furniture and open spaces.</p>
+<button class="btn btn-outline-dark btn-sm" onclick="saveDesign('Minimal Living')">♡ Save</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-6 col-lg-4 room-item" data-type="bedroom">
+<div class="design-card">
+<img src="https://images.unsplash.com/photo-1617104678098-de229db51175?w=800">
+<div class="p-3">
+<h5>Cozy Bedroom</h5>
+<p>Soft lighting and beautiful textures.</p>
+<button class="btn btn-outline-dark btn-sm" onclick="saveDesign('Cozy Bedroom')">♡ Save</button>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+
+
+<!-- ================= PAGE 3: FURNITURE ================= -->
+
+<section id="furniture" class="page">
+
+<div class="page-banner">
+<span class="eyebrow">FURNISH YOUR SPACE</span>
+<h1>Furniture Collection</h1>
+<p>Find beautiful pieces that make your house a home.</p>
+</div>
+
+<div class="container section-space">
+
+<div class="section-heading">
+<div>
+<h2>Discover Furniture</h2>
+<p>Explore our curated furniture collection.</p>
+</div>
+
+<select class="form-select filter-select" id="furnitureFilter" onchange="filterFurniture()">
+<option value="all">All Furniture</option>
+<option value="sofa">Sofas</option>
+<option value="chair">Chairs</option>
+<option value="table">Tables</option>
+<option value="bed">Beds</option>
+</select>
+</div>
+
+<div class="row g-4" id="furnitureContainer">
+
+<div class="col-md-6 col-lg-4 furniture-item" data-type="sofa">
+<div class="design-card">
+<img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800">
+<div class="p-3">
+<h5>Modern Comfort Sofa</h5>
+<p>Soft neutral fabric • Living room</p>
+<h5 class="price">₹24,999</h5>
+<button class="btn btn-dark w-100" onclick="addFurniture('Modern Comfort Sofa')">Add to Collection +</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-6 col-lg-4 furniture-item" data-type="chair">
+<div class="design-card">
+<img src="https://images.unsplash.com/photo-1503602642458-232111445657?w=800">
+<div class="p-3">
+<h5>Classic Accent Chair</h5>
+<p>Minimal design • Bedroom</p>
+<h5 class="price">₹8,499</h5>
+<button class="btn btn-dark w-100" onclick="addFurniture('Classic Accent Chair')">Add to Collection +</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-6 col-lg-4 furniture-item" data-type="table">
+<div class="design-card">
+<img src="https://images.unsplash.com/photo-1499933374294-4584851497cc?w=800">
+<div class="p-3">
+<h5>Wooden Coffee Table</h5>
+<p>Natural wood • Living room</p>
+<h5 class="price">₹6,999</h5>
+<button class="btn btn-dark w-100" onclick="addFurniture('Wooden Coffee Table')">Add to Collection +</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-6 col-lg-4 furniture-item" data-type="bed">
+<div class="design-card">
+<img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=800">
+<div class="p-3">
+<h5>Luxury Platform Bed</h5>
+<p>Elegant finish • Bedroom</p>
+<h5 class="price">₹32,999</h5>
+<button class="btn btn-dark w-100" onclick="addFurniture('Luxury Platform Bed')">Add to Collection +</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-6 col-lg-4 furniture-item" data-type="sofa">
+<div class="design-card">
+<img src="https://images.unsplash.com/photo-1550254478-ead40cc54513?w=800">
+<div class="p-3">
+<h5>Minimal Lounge Sofa</h5>
+<p>Contemporary • Living room</p>
+<h5 class="price">₹29,999</h5>
+<button class="btn btn-dark w-100" onclick="addFurniture('Minimal Lounge Sofa')">Add to Collection +</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-6 col-lg-4 furniture-item" data-type="table">
+<div class="design-card">
+<img src="https://images.unsplash.com/photo-1449247709967-d4461a6a6103?w=800">
+<div class="p-3">
+<h5>Modern Dining Table</h5>
+<p>Wooden finish • Dining room</p>
+<h5 class="price">₹18,999</h5>
+<button class="btn btn-dark w-100" onclick="addFurniture('Modern Dining Table')">Add to Collection +</button>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+
+
+<!-- ================= PAGE 4: COLOUR STUDIO ================= -->
+
+<section id="colors" class="page">
+
+<div class="page-banner">
+<span class="eyebrow">PLAY WITH COLOURS</span>
+<h1>Colour Studio</h1>
+<p>Find the perfect colour combination for your dream home.</p>
+</div>
+
+<div class="container section-space">
+
+<div class="row g-5">
+
+<div class="col-lg-5">
+<h2>Choose Your Colour</h2>
+<p class="text-muted">Select a colour and see how it changes your room.</p>
+
+<div class="color-grid">
+<button style="background:#D8C3A5" onclick="setPalette('Warm Beige','#D8C3A5')"></button>
+<button style="background:#A3B18A" onclick="setPalette('Sage Green','#A3B18A')"></button>
+<button style="background:#C9B8D9" onclick="setPalette('Lavender','#C9B8D9')"></button>
+<button style="background:#E6A57E" onclick="setPalette('Terracotta','#E6A57E')"></button>
+<button style="background:#AFC4D5" onclick="setPalette('Sky Blue','#AFC4D5')"></button>
+<button style="background:#B5A58D" onclick="setPalette('Taupe','#B5A58D')"></button>
+<button style="background:#F0DFA8" onclick="setPalette('Soft Yellow','#F0DFA8')"></button>
+<button style="background:#C4C4BC" onclick="setPalette('Warm Grey','#C4C4BC')"></button>
+</div>
+
+<div class="mt-4">
+<label class="form-label fw-semibold">Custom Colour</label>
+<input type="color" id="customColor" class="form-control form-control-color" value="#D8C3A5" onchange="customPalette(this.value)">
+</div>
+
+<div class="mt-4">
+<h5>Selected Colour</h5>
+<div class="selected-color" id="selectedColor">
+<div class="color-preview" id="colorPreview"></div>
+<div>
+<strong id="colorName">Warm Beige</strong>
+<p id="colorHex" class="text-muted mb-0">#D8C3A5</p>
+</div>
+</div>
+</div>
+
+<button class="btn btn-dark mt-3" onclick="savePalette()">Save Colour Palette ♡</button>
+
+</div>
+
+<div class="col-lg-7">
+<h2>Room Preview</h2>
+<p class="text-muted">Preview your selected wall colour.</p>
+
+<div class="room-preview" id="roomPreview">
+<div class="fake-window"></div>
+<div class="fake-sofa"></div>
+<div class="fake-table"></div>
+<div class="fake-plant">🌿</div>
+</div>
+
+<p class="text-muted mt-3">This is a simple illustrative preview of your selected wall colour.</p>
+
+</div>
+</div>
+
+<div class="mt-5">
+<h3>Popular Colour Combinations</h3>
+
+<div class="row g-3 mt-2">
+
+<div class="col-md-4">
+<div class="palette-card">
+<div class="palette-colors">
+<span style="background:#E9DFD0"></span>
+<span style="background:#A88C70"></span>
+<span style="background:#665548"></span>
+</div>
+<h6>Warm Neutral</h6>
+<p>Elegant and timeless.</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="palette-card">
+<div class="palette-colors">
+<span style="background:#DDE5D5"></span>
+<span style="background:#A3B18A"></span>
+<span style="background:#596B52"></span>
+</div>
+<h6>Nature Inspired</h6>
+<p>Fresh and peaceful.</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="palette-card">
+<div class="palette-colors">
+<span style="background:#DCE6EF"></span>
+<span style="background:#AFC4D5"></span>
+<span style="background:#536B7D"></span>
+</div>
+<h6>Ocean Breeze</h6>
+<p>Cool and refreshing.</p>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+</section>
+
+
+
+<!-- ================= PAGE 5: GALLERY ================= -->
+
+<section id="gallery" class="page">
+
+<div class="page-banner">
+<span class="eyebrow">IDEAS THAT INSPIRE</span>
+<h1>Interior Inspiration Gallery</h1>
+<p>Discover beautiful spaces and save the ones you love.</p>
+</div>
+
+<div class="container section-space">
+
+<div class="section-heading">
+<div>
+<h2>Our Inspiration Board</h2>
+<p>Explore different interior styles.</p>
+</div>
+</div>
+
+<div class="filter-bar">
+<button class="filter-btn active" onclick="filterGallery('all',this)">All</button>
+<button class="filter-btn" onclick="filterGallery('modern',this)">Modern</button>
+<button class="filter-btn" onclick="filterGallery('minimal',this)">Minimal</button>
+<button class="filter-btn" onclick="filterGallery('luxury',this)">Luxury</button>
+</div>
+
+<div class="gallery-grid" id="galleryContainer">
+
+<div class="gallery-item" data-type="modern">
+<img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800">
+<div class="gallery-caption"><h5>Modern Living</h5><button onclick="saveDesign('Gallery - Modern Living')">♡ Save</button></div>
+</div>
+
+<div class="gallery-item" data-type="minimal">
+<img src="https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?w=800">
+<div class="gallery-caption"><h5>Minimal Home</h5><button onclick="saveDesign('Gallery - Minimal Home')">♡ Save</button></div>
+</div>
+
+<div class="gallery-item" data-type="luxury">
+<img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800">
+<div class="gallery-caption"><h5>Luxury Interior</h5><button onclick="saveDesign('Gallery - Luxury Interior')">♡ Save</button></div>
+</div>
+
+<div class="gallery-item" data-type="modern">
+<img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800">
+<div class="gallery-caption"><h5>Modern Architecture</h5><button onclick="saveDesign('Gallery - Modern Architecture')">♡ Save</button></div>
+</div>
+
+<div class="gallery-item" data-type="minimal">
+<img src="https://images.unsplash.com/photo-1617104678098-de229db51175?w=800">
+<div class="gallery-caption"><h5>Cozy Bedroom</h5><button onclick="saveDesign('Gallery - Cozy Bedroom')">♡ Save</button></div>
+</div>
+
+<div class="gallery-item" data-type="luxury">
+<img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800">
+<div class="gallery-caption"><h5>Luxury Living</h5><button onclick="saveDesign('Gallery - Luxury Living')">♡ Save</button></div>
+</div>
+
+</div>
+</div>
+</section>
+
+
+
+<!-- ================= PAGE 6: DESIGN STUDIO ================= -->
+
+<section id="studio" class="page">
+
+<div class="page-banner">
+<span class="eyebrow">BRING YOUR IDEAS TO LIFE</span>
+<h1>Your Personal Design Studio</h1>
+<p>Customise your dream room with your favourite colours and styles.</p>
+</div>
+
+<div class="container section-space">
+
+<div class="row g-5">
+
+<div class="col-lg-5">
+
+<h3>Customise Your Room</h3>
+<p class="text-muted">Choose options to create your personal design.</p>
+
+<div class="studio-control">
+<label class="form-label">Choose Room</label>
+<select class="form-select" id="roomType" onchange="updateStudio()">
+<option value="Living Room">Living Room</option>
+<option value="Bedroom">Bedroom</option>
+<option value="Kitchen">Kitchen</option>
+<option value="Study Room">Study Room</option>
+</select>
+</div>
+
+<div class="studio-control">
+<label class="form-label">Interior Style</label>
+<select class="form-select" id="designStyle" onchange="updateStudio()">
+<option>Modern</option>
+<option>Minimal</option>
+<option>Luxury</option>
+<option>Scandinavian</option>
+<option>Bohemian</option>
+</select>
+</div>
+
+<div class="studio-control">
+<label class="form-label">Wall Colour</label>
+<select class="form-select" id="wallColour" onchange="updateStudio()">
+<option value="#E9DFD0">Warm Beige</option>
+<option value="#A3B18A">Sage Green</option>
+<option value="#DCE6EF">Soft Blue</option>
+<option value="#C9B8D9">Lavender</option>
+<option value="#E6A57E">Terracotta</option>
+</select>
+</div>
+
+<div class="studio-control">
+<label class="form-label">Furniture Theme</label>
+<select class="form-select" id="furnitureTheme" onchange="updateStudio()">
+<option>Wooden</option>
+<option>Modern White</option>
+<option>Dark Brown</option>
+</select>
+</div>
+
+<div class="studio-control">
+<label class="form-label">Budget Range</label>
+<select class="form-select" id="budget">
+<option>Under ₹50,000</option>
+<option>₹50,000 - ₹1,00,000</option>
+<option>₹1,00,000 - ₹3,00,000</option>
+<option>Above ₹3,00,000</option>
+</select>
+</div>
+
+<button class="btn btn-dark w-100 mt-3" onclick="saveCustomDesign()">♡ Save My Design</button>
+
+</div>
+
+
+<div class="col-lg-7">
+
+<h3>Live Room Preview</h3>
+<p class="text-muted">Your selections will update the preview.</p>
+
+<div class="studio-preview" id="studioPreview">
+
+<div class="preview-heading">
+<span id="previewRoom">Living Room</span>
+<span>✦ DreamHome</span>
+</div>
+
+<div class="preview-content">
+<div class="preview-sofa"></div>
+<div class="preview-lamp">✦</div>
+<div class="preview-plant">🌿</div>
+</div>
+
+<div class="preview-footer">
+<span id="previewStyle">Modern Style</span>
+<span id="previewFurniture">Wooden Furniture</span>
+</div>
+
+</div>
+
+<div class="card border-0 shadow-sm p-3 mt-3">
+<h5>Your Design Summary</h5>
+<p id="designSummary" class="text-muted mb-0">Modern Living Room with Warm Beige walls.</p>
+</div>
+
+</div>
+
+</div>
+</div>
+</section>
+
+
+
+<!-- ================= PAGE 7: MY COLLECTION ================= -->
+
+<section id="collection" class="page">
+
+<div class="page-banner">
+<span class="eyebrow">YOUR PERSONAL SPACE</span>
+<h1>My Design Collection ♡</h1>
+<p>All your favourite designs, furniture and colour palettes in one place.</p>
+</div>
+
+<div class="container section-space">
+
+<div class="row g-4 mb-5">
+
+<div class="col-md-4">
+<div class="stats-card">
+<span>♡</span>
+<h3 id="designCount">0</h3>
+<p>Saved Designs</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="stats-card">
+<span>🪑</span>
+<h3 id="furnitureCount">0</h3>
+<p>Saved Furniture</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="stats-card">
+<span>🎨</span>
+<h3 id="paletteCount">0</h3>
+<p>Saved Palettes</p>
+</div>
+</div>
+
+</div>
+
+<div class="section-heading">
+<div>
+<h2>My Favourite Designs</h2>
+<p>All the designs you have saved.</p>
+</div>
+<button class="btn btn-outline-dark" onclick="clearCollection()">Clear Collection</button>
+</div>
+
+<div id="savedDesigns" class="saved-container">
+<p class="text-muted">Your saved designs will appear here.</p>
+</div>
+
+<hr class="my-5">
+
+<h2>My Furniture Collection</h2>
+<div id="savedFurniture" class="saved-container mt-3">
+<p class="text-muted">No furniture added yet.</p>
+</div>
+
+<hr class="my-5">
+
+<h2>My Colour Palettes</h2>
+<div id="savedPalettes" class="saved-container mt-3">
+<p class="text-muted">No palettes saved yet.</p>
+</div>
+
+</div>
+</section>
+
+
+
+<!-- FOOTER -->
+
+<footer>
+<div class="container">
+
+<div class="row g-4">
+
+<div class="col-md-5">
+<h3 class="footer-brand">✦ DreamHome</h3>
+<p>Creating beautiful spaces, one room at a time.</p>
+</div>
+
+<div class="col-md-3">
+<h5>Explore</h5>
+<p><a href="#rooms" onclick="showPage('rooms')">Rooms</a></p>
+<p><a href="#furniture" onclick="showPage('furniture')">Furniture</a></p>
+<p><a href="#gallery" onclick="showPage('gallery')">Inspiration</a></p>
+</div>
+
+<div class="col-md-4">
+<h5>Design Your Home</h5>
+<p><a href="#colors" onclick="showPage('colors')">Colour Studio</a></p>
+<p><a href="#studio" onclick="showPage('studio')">Design Studio</a></p>
+<p><a href="#collection" onclick="showPage('collection')">My Collection</a></p>
+</div>
+
+</div>
+
+<hr>
+
+<p class="text-center mb-0">© 2026 DreamHome. All Rights Reserved.</p>
+
+</div>
+</footer>
+
+
+<script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
